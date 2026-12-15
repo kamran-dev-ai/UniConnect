@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- University Portal High-Contrast Theme Colors -->
+    <color name="portal_navy">#102A43</color>
+    <color name="portal_blue">#1864AB</color>
+    <color name="portal_blue_light">#E7F5FF</color>
+    <color name="portal_bg">#F8FAFC</color>
+    <color name="card_bg">#FFFFFF</color>
+
+    <!-- High-Contrast Text Colors -->
+    <color name="text_dark">#0F172A</color>
+    <color name="text_medium">#334155</color>
+    <color name="text_light">#64748B</color>
+    <color name="text_white">#FFFFFF</color>
+
+    <!-- Stat Badges -->
+    <color name="badge_green_bg">#DCFCE7</color>
+    <color name="badge_green_text">#15803D</color>
+    <color name="badge_blue_bg">#DBEAFE</color>
+    <color name="badge_blue_text">#1D4ED8</color>
+    <color name="divider">#E2E8F0</color>
+</resources>

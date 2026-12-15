@@ -1,0 +1,37 @@
+[
+  {
+    "day": "MON",
+    "time": "09:00-10:30",
+    "course": "Mobile App Development",
+    "room": "Room 112",
+    "type": "Lecture"
+  },
+  {
+    "day": "TUE",
+    "time": "09:00-10:30",
+    "course": "Artificial Neural Networks",
+    "room": "Room 108",
+    "type": "Lecture"
+  },
+  {
+    "day": "TUE",
+    "time": "11:00-12:30",
+    "course": "Machine Learning",
+    "room": "Room 204",
+    "type": "Lecture"
+  },
+  {
+    "day": "WED",
+    "time": "10:00-11:30",
+    "course": "Software Engineering",
+    "room": "Room 301",
+    "type": "Lecture"
+  },
+  {
+    "day": "THU",
+    "time": "12:00-03:00",
+    "course": "Machine Learning Lab",
+    "room": "Lab 1",
+    "type": "Lab"
+  }
+]

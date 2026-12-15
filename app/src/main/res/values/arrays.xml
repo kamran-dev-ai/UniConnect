@@ -1,0 +1,10 @@
+<resources>
+    <string-array name="schedule_days">
+        <item>All days</item>
+        <item>MON</item>
+        <item>TUE</item>
+        <item>WED</item>
+        <item>THU</item>
+        <item>FRI</item>
+    </string-array>
+</resources>

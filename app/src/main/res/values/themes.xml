@@ -1,0 +1,12 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.UniConnect" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/portal_navy</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/portal_blue</item>
+        <item name="colorOnPrimaryContainer">@color/white</item>
+        <item name="android:windowBackground">@color/portal_bg</item>
+    </style>
+
+    <style name="Theme.UniConnect" parent="Base.Theme.UniConnect" />
+</resources>
