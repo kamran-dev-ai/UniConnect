@@ -14,6 +14,26 @@
             android:icon="@android:drawable/ic_menu_recent_history"
             android:title="Schedule" />
         <item
+            android:id="@+id/nav_browser"
+            android:icon="@android:drawable/ic_menu_view"
+            android:title="Mini Browser (WebView)" />
+        <item
+            android:id="@+id/nav_map"
+            android:icon="@android:drawable/ic_menu_mapmode"
+            android:title="Campus Map" />
+        <item
+            android:id="@+id/nav_ai_ocr"
+            android:icon="@android:drawable/ic_menu_search"
+            android:title="AI OCR Text Extractor" />
+        <item
+            android:id="@+id/nav_sync"
+            android:icon="@android:drawable/ic_popup_sync"
+            android:title="Cloud Data Sync" />
+        <item
+            android:id="@+id/nav_alert"
+            android:icon="@android:drawable/ic_dialog_info"
+            android:title="Send Instant Alert" />
+        <item
             android:id="@+id/nav_profile"
             android:icon="@android:drawable/ic_menu_myplaces"
             android:title="Profile" />

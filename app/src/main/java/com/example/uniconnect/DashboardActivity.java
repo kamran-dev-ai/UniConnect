@@ -1,5 +1,6 @@
 package com.example.uniconnect;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -45,6 +46,8 @@ public class DashboardActivity extends AppCompatActivity
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
 
+        NotificationHelper.requestNotificationPermissionIfNeeded(this);
+
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
@@ -58,8 +61,9 @@ public class DashboardActivity extends AppCompatActivity
 
         View header = navView.getHeaderView(0);
         if (header != null) {
-            ((TextView) header.findViewById(R.id.tvNavName)).setText("Admin User");
-            ((TextView) header.findViewById(R.id.tvNavEmail)).setText("admin@uniconnect.edu");
+            PreferencesManager prefs = new PreferencesManager(this);
+            ((TextView) header.findViewById(R.id.tvNavName)).setText(prefs.getUserName());
+            ((TextView) header.findViewById(R.id.tvNavEmail)).setText(prefs.getUserEmail());
         }
 
         pager = findViewById(R.id.viewPager);
@@ -75,7 +79,9 @@ public class DashboardActivity extends AppCompatActivity
         pager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
             @Override
             public void onPageSelected(int position) {
-                navView.setCheckedItem(NAV_IDS[position]);
+                if (position < NAV_IDS.length) {
+                    navView.setCheckedItem(NAV_IDS[position]);
+                }
             }
         });
     }
@@ -114,7 +120,22 @@ public class DashboardActivity extends AppCompatActivity
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
         CoursesFragment cf = getCoursesFragment();
-        if (id == R.id.action_add_course) {
+        if (id == R.id.action_browser) {
+            startActivity(new Intent(this, MiniBrowserActivity.class));
+            return true;
+        } else if (id == R.id.action_map) {
+            startActivity(new Intent(this, CampusMapActivity.class));
+            return true;
+        } else if (id == R.id.action_ai_ocr) {
+            startActivity(new Intent(this, AiOcrActivity.class));
+            return true;
+        } else if (id == R.id.action_sync) {
+            performSync();
+            return true;
+        } else if (id == R.id.action_alert) {
+            triggerNotificationAlert();
+            return true;
+        } else if (id == R.id.action_add_course) {
             CourseDbHelper db = new CourseDbHelper(this);
             db.insert(new Course("AI-3401", "Computer Vision", "Dr. Sara Ahmed", 3, false));
             pager.setCurrentItem(1, true);
@@ -133,7 +154,7 @@ public class DashboardActivity extends AppCompatActivity
             Toast.makeText(this, "Profile: Admin User", Toast.LENGTH_SHORT).show();
             return true;
         } else if (id == R.id.action_about) {
-            Toast.makeText(this, "UniConnect Assignment 03", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "UniConnect LMS Portal v4.0", Toast.LENGTH_SHORT).show();
             return true;
         } else if (id == R.id.action_logout) {
             finish();
@@ -151,14 +172,57 @@ public class DashboardActivity extends AppCompatActivity
             pager.setCurrentItem(1, true);
         } else if (id == R.id.nav_schedule) {
             pager.setCurrentItem(2, true);
+        } else if (id == R.id.nav_browser) {
+            startActivity(new Intent(this, MiniBrowserActivity.class));
+        } else if (id == R.id.nav_map) {
+            startActivity(new Intent(this, CampusMapActivity.class));
+        } else if (id == R.id.nav_ai_ocr) {
+            startActivity(new Intent(this, AiOcrActivity.class));
+        } else if (id == R.id.nav_sync) {
+            performSync();
+        } else if (id == R.id.nav_alert) {
+            triggerNotificationAlert();
         } else if (id == R.id.nav_profile) {
             Toast.makeText(this, "Profile: Admin User", Toast.LENGTH_SHORT).show();
         } else if (id == R.id.nav_about) {
-            Toast.makeText(this, "UniConnect Assignment 03", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "UniConnect LMS Portal v4.0", Toast.LENGTH_SHORT).show();
         } else if (id == R.id.nav_logout) {
             finish();
         }
         drawer.closeDrawer(GravityCompat.START);
         return true;
+    }
+
+    private void performSync() {
+        Toast.makeText(this, "Syncing data with cloud...", Toast.LENGTH_SHORT).show();
+        new SyncManager(this).startSync(new SyncManager.SyncCallback() {
+            @Override
+            public void onSyncStarted() {
+            }
+
+            @Override
+            public void onSyncSuccess(String message) {
+                Toast.makeText(DashboardActivity.this, message, Toast.LENGTH_SHORT).show();
+                CoursesFragment cf = getCoursesFragment();
+                if (cf != null) cf.reloadCourses();
+            }
+
+            @Override
+            public void onSyncError(String error) {
+                Toast.makeText(DashboardActivity.this, error, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void triggerNotificationAlert() {
+        NotificationHelper.showNotification(
+                this,
+                "UniConnect Campus Broadcast",
+                "Instant status bar alert notification practice broadcast!"
+        );
+        Intent broadcast = new Intent(UniBroadcastReceiver.ACTION_ALERT);
+        broadcast.setPackage(getPackageName());
+        broadcast.putExtra(UniBroadcastReceiver.EXTRA_MESSAGE, "Instant notification broadcast emitted from dashboard.");
+        sendBroadcast(broadcast);
     }
 }

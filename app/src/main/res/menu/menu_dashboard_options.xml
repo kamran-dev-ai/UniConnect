@@ -8,8 +8,30 @@
         app:actionViewClass="androidx.appcompat.widget.SearchView"
         app:showAsAction="ifRoom|collapseActionView" />
     <item
+        android:id="@+id/action_browser"
+        android:icon="@android:drawable/ic_menu_view"
+        android:title="Mini Browser"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_map"
+        android:icon="@android:drawable/ic_menu_mapmode"
+        android:title="Campus Map"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_ai_ocr"
+        android:title="AI OCR Text Extractor"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_sync"
+        android:title="Sync Cloud Data"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_alert"
+        android:title="Trigger Instant Alert"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_add_course"
-        android:title="Add Course"
+        android:title="Add Course (SQLite)"
         app:showAsAction="never" />
     <item
         android:id="@+id/action_refresh"
